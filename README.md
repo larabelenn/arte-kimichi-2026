@@ -1,4 +1,4 @@
-﻿# Arte Kimichi
+﻿# Arte Kimichi 🎨
 
 ## Descripción del proyecto
 
@@ -130,5 +130,15 @@ La identidad visual de Arte Kimichi está inspirada en el universo artesanal, ut
 ## Contexto académico
 
 Proyecto desarrollado como trabajo práctico integrador.
+
+## Integrantes del Equipo
+
+* Lara Bittola
+[Github](https://github.com/larabelenn)
+[Linkedin](https://www.linkedin.com/in/lara-bittola/)
+
+* Mateo Porchedda 
+[Github](https://github.com/mateoporchedda)
+[Linkedin](https://www.linkedin.com/in/mateo-porchedda-979606245/)
 
 Arte Kimichi - 2026.
