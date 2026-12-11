@@ -1,0 +1,136 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+    {% if object %}Editar cliente{% else %}Nuevo cliente{% endif %} | Arte Kimichi
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pedidos.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="orders-page orders-form-page">
+
+    <a href="{% url 'clientes' %}" class="orders-back">
+        ← Volver a mi agenda
+    </a>
+
+    <div class="orders-panel">
+
+        <div class="client-form-decoration">♡</div>
+
+        <header class="orders-form-title">
+
+            <span class="orders-label">
+                EL TALLER / CLIENTES
+            </span>
+
+            <h1>
+                {% if object %}
+                    Editar contacto.
+                {% else %}
+                    Una nueva conexión.
+                {% endif %}
+            </h1>
+
+            <p>
+                Guardá esos pequeños detalles que hacen
+                especial a cada cliente.
+            </p>
+
+        </header>
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+
+                <div class="orders-field-error">
+                    {{ form.non_field_errors }}
+                </div>
+
+            {% endif %}
+
+            <div class="client-form-fields">
+
+                {% for field in form %}
+
+                    <div class="orders-field">
+
+                        <label for="{{ field.id_for_label }}">
+
+                            {% if field.name == 'nombre_cliente' %}
+                                Nombre del cliente
+                            {% elif field.name == 'email' %}
+                                Correo electrónico
+                            {% elif field.name == 'notas' %}
+                                Notas y preferencias
+                            {% else %}
+                                {{ field.label }}
+                            {% endif %}
+
+                            {% if field.field.required %}*{% endif %}
+
+                        </label>
+
+                        {{ field }}
+
+                        {% if field.name == 'notas' %}
+
+                            <small class="orders-help">
+                                Colores favoritos, gustos, preferencias
+                                o detalles que quieras recordar.
+                            </small>
+
+                        {% endif %}
+
+                        {% for error in field.errors %}
+
+                            <span class="orders-field-error">
+                                {{ error }}
+                            </span>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+            <div class="orders-actions">
+
+                <button type="submit" class="orders-button">
+
+                    {% if object %}
+                        Guardar cambios
+                    {% else %}
+                        Agregar a mi agenda
+                    {% endif %}
+
+                    ♡
+
+                </button>
+
+                <a href="{% url 'clientes' %}"
+                   class="orders-link">
+                    Cancelar
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <div class="orders-ending">
+        Los pequeños detalles hacen la diferencia.
+    </div>
+
+</section>
+
+{% endblock %}

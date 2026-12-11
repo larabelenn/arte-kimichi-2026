@@ -1,0 +1,205 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Clientes | Arte Kimichi{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pedidos.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="orders-page clients-page">
+
+    <header class="orders-hero">
+
+        <div class="orders-hero-content">
+
+            <span class="orders-label">
+                EL TALLER / CLIENTES
+            </span>
+
+            <h1>Personas que <em>inspiran.</em></h1>
+
+            <p>
+                Detrás de cada creación hay una persona especial.
+                Guardá sus datos, preferencias y pequeños detalles.
+            </p>
+
+            <a href="{% url 'cliente_crear' %}"
+               class="orders-button">
+                + Nuevo cliente
+            </a>
+
+        </div>
+
+        <span class="orders-flower">♡</span>
+
+    </header>
+
+    <div class="orders-heading">
+
+        <div>
+            <span class="orders-label">TU PEQUEÑA COMUNIDAD</span>
+            <h2>Agenda de clientes.</h2>
+        </div>
+
+        <span class="orders-count">
+            {{ cantidad_clientes }} cliente{{ cantidad_clientes|pluralize }}
+        </span>
+
+    </div>
+
+    <div class="orders-panel">
+
+        <form method="get" class="clients-search">
+
+            <div class="orders-field">
+
+                <label for="q">Buscar en mi agenda</label>
+
+                <input type="search"
+                       name="q"
+                       id="q"
+                       value="{{ request.GET.q }}"
+                       placeholder="Nombre, correo o notas...">
+
+            </div>
+
+            <button type="submit" class="orders-button">
+                Buscar cliente
+            </button>
+
+            <a href="{% url 'clientes' %}" class="orders-link">
+                Limpiar
+            </a>
+
+        </form>
+
+    </div>
+
+    <div class="clients-grid">
+
+        {% for cliente in clientes %}
+
+            <article class="client-profile">
+
+                <div class="client-profile-top">
+
+                    <span class="client-avatar">
+                        {{ cliente.nombre_cliente|slice:":1"|upper }}
+                    </span>
+
+                    <span class="client-profile-number">
+                        CONTACTO {{ forloop.counter|stringformat:"02d" }}
+                    </span>
+
+                </div>
+
+                <h3>{{ cliente.nombre_cliente }}</h3>
+
+                <div class="client-email">
+
+                    {% if cliente.email %}
+
+                        <a href="mailto:{{ cliente.email }}">
+                            ✉ {{ cliente.email }}
+                        </a>
+
+                    {% else %}
+
+                        Sin correo registrado
+
+                    {% endif %}
+
+                </div>
+
+                <div class="client-note">
+
+                    <span class="client-note-label">
+                        ✎ PEQUEÑAS NOTAS
+                    </span>
+
+                    {% if cliente.notas %}
+
+                        {{ cliente.notas|linebreaksbr }}
+
+                    {% else %}
+
+                        <span class="client-note-empty">
+                            Todavía no hay notas sobre este contacto.
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+                <div class="client-profile-actions">
+
+                    <a href="{% url 'cliente_editar' cliente.pk %}"
+                       class="orders-link">
+                        Editar contacto →
+                    </a>
+
+                    <a href="{% url 'cliente_eliminar' cliente.pk %}"
+                       class="order-icon-button order-delete"
+                       title="Eliminar cliente"
+                       aria-label="Eliminar cliente">
+
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/>
+                        </svg>
+
+                    </a>
+
+                </div>
+
+            </article>
+
+        {% empty %}
+
+            <div class="orders-empty clients-empty">
+
+                <span>♡</span>
+
+                {% if request.GET.q %}
+
+                    <h3>No encontramos coincidencias.</h3>
+
+                    <p>Probá buscando con otro nombre o correo.</p>
+
+                    <a href="{% url 'clientes' %}"
+                       class="orders-button orders-button-light">
+                        Ver todos los clientes
+                    </a>
+
+                {% else %}
+
+                    <h3>Tu agenda está esperando.</h3>
+
+                    <p>
+                        Toda gran historia comienza con una conexión.
+                        Agregá tu primer cliente.
+                    </p>
+
+                    <a href="{% url 'cliente_crear' %}"
+                       class="orders-button">
+                        + Nuevo cliente
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+    <div class="orders-ending">
+        ♡ Las conexiones bonitas inspiran grandes creaciones.
+    </div>
+
+</section>
+
+{% endblock %}

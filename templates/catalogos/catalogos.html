@@ -1,0 +1,365 @@
+﻿
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Catálogos | Arte Kimichi{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pedidos.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="orders-page catalog-page">
+
+    <header class="orders-hero">
+
+        <div class="orders-hero-content">
+
+            <span class="orders-label">
+                EL TALLER / CATÁLOGOS
+            </span>
+
+            <h1>El arte de <em>organizar.</em></h1>
+
+            <p>
+                Pequeños detalles que dan forma a tus creaciones.
+                Personalizá las etapas y categorías de tu taller.
+            </p>
+
+        </div>
+
+        <span class="orders-flower">✿</span>
+
+    </header>
+
+    {% if messages %}
+
+        {% for message in messages %}
+
+            <div class="catalog-message {{ message.tags }}"
+                 role="status">
+                {{ message }}
+            </div>
+
+        {% endfor %}
+
+    {% endif %}
+
+    <div class="catalog-layout">
+
+        <!-- ESTADOS -->
+
+        <section class="orders-panel catalog-panel">
+
+            <span class="orders-label">
+                01 / EL RECORRIDO CREATIVO
+            </span>
+
+            <h2>Estados de pedidos.</h2>
+
+            <p class="catalog-description">
+                Definí las etapas por las que pasan tus
+                creaciones, desde la primera idea hasta la entrega.
+            </p>
+
+            <div>
+
+                {% for estado in estados %}
+
+                    <article class="catalog-state-row">
+
+                        <span class="catalog-state-number">
+                            {{ forloop.counter|stringformat:"02d" }}
+                        </span>
+
+                        <span class="catalog-state-name">
+                            {{ estado.nombre_estado }}
+                        </span>
+
+                        <div class="catalog-tools">
+
+                            <button type="button"
+                                    class="order-icon-button catalog-edit"
+                                    data-url="{% url 'catalogos:editar_estado' estado.pk %}"
+                                    data-name="{{ estado.nombre_estado }}"
+                                    data-field="nombre_estado"
+                                    data-limit="20"
+                                    data-title="Editar estado"
+                                    title="Editar estado"
+                                    aria-label="Editar estado">
+
+                                <svg viewBox="0 0 24 24">
+                                    <path d="m15 5 4 4M4 20l4-1 12-12-4-4L4 15z"/>
+                                </svg>
+
+                            </button>
+
+                            <form method="post"
+                                  action="{% url 'catalogos:eliminar_estado' estado.pk %}"
+                                  onsubmit="return confirm('¿Eliminar este estado?');">
+
+                                {% csrf_token %}
+
+                                <button type="submit"
+                                        class="order-icon-button order-delete"
+                                        title="Eliminar estado"
+                                        aria-label="Eliminar estado">
+
+                                    <svg viewBox="0 0 24 24">
+                                        <path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/>
+                                    </svg>
+
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </article>
+
+                {% empty %}
+
+                    <div class="orders-empty">
+
+                        <span>✿</span>
+
+                        <h3>Un nuevo comienzo.</h3>
+
+                        <p>Todavía no creaste ningún estado.</p>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+            <div class="catalog-add">
+
+                <h3>Una nueva etapa.</h3>
+
+                <form method="post"
+                      action="{% url 'catalogos:crear_estado' %}">
+
+                    {% csrf_token %}
+
+                    <div class="orders-field">
+
+                        <label for="nombre_estado">
+                            Nombre del estado
+                        </label>
+
+                        <input type="text"
+                               id="nombre_estado"
+                               name="nombre_estado"
+                               maxlength="20"
+                               placeholder="Ej. En producción..."
+                               required>
+
+                    </div>
+
+                    <button type="submit" class="orders-button">
+                        + Agregar estado
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+        <!-- ETIQUETAS -->
+
+        <section class="orders-panel catalog-panel">
+
+            <span class="orders-label">
+                02 / PEQUEÑOS STICKERS
+            </span>
+
+            <h2>Etiquetas creativas.</h2>
+
+            <p class="catalog-description">
+                Clasificá tus encargos con pequeñas categorías
+                que reflejen la esencia de cada creación.
+            </p>
+
+            <div class="catalog-tags">
+
+                {% for etiqueta in etiquetas %}
+
+                    <article class="catalog-tag">
+
+                        <span>✳</span>
+
+                        <span>{{ etiqueta.nombre }}</span>
+
+                        <button type="button"
+                                class="catalog-edit"
+                                data-url="{% url 'catalogos:editar_etiqueta' etiqueta.pk %}"
+                                data-name="{{ etiqueta.nombre }}"
+                                data-field="nombre"
+                                data-limit="50"
+                                data-title="Editar etiqueta"
+                                title="Editar etiqueta"
+                                aria-label="Editar etiqueta">
+
+                            ✎
+
+                        </button>
+
+                        <form method="post"
+                              action="{% url 'catalogos:eliminar_etiqueta' etiqueta.pk %}"
+                              onsubmit="return confirm('¿Eliminar esta etiqueta?');">
+
+                            {% csrf_token %}
+
+                            <button type="submit"
+                                    title="Eliminar etiqueta"
+                                    aria-label="Eliminar etiqueta">
+
+                                ×
+
+                            </button>
+
+                        </form>
+
+                    </article>
+
+                {% empty %}
+
+                    <p class="orders-muted">
+                        Todavía no hay etiquetas.
+                        ¡Dale un poquito de color a tus pedidos!
+                    </p>
+
+                {% endfor %}
+
+            </div>
+
+            <div class="catalog-add">
+
+                <h3>Un nuevo sticker.</h3>
+
+                <form method="post"
+                      action="{% url 'catalogos:crear_etiqueta' %}">
+
+                    {% csrf_token %}
+
+                    <div class="orders-field">
+
+                        <label for="nombre_etiqueta">
+                            Nombre de la etiqueta
+                        </label>
+
+                        <input type="text"
+                               id="nombre_etiqueta"
+                               name="nombre"
+                               maxlength="50"
+                               placeholder="Ej. Personalizado..."
+                               required>
+
+                    </div>
+
+                    <button type="submit" class="orders-button">
+                        + Agregar etiqueta
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <div class="orders-ending">
+        ✿ Un poquito de orden, un mundo de creatividad.
+    </div>
+
+</section>
+
+<!-- VENTANA DE EDICION -->
+
+<dialog id="catalog-dialog"
+        class="catalog-dialog"
+        aria-labelledby="catalog-dialog-title">
+
+    <span class="orders-label">PEQUEÑOS CAMBIOS</span>
+
+    <h2 id="catalog-dialog-title">Editar</h2>
+
+    <form method="post" id="catalog-edit-form">
+
+        {% csrf_token %}
+
+        <div class="orders-field">
+
+            <label for="catalog-edit-input">
+                Nombre
+            </label>
+
+            <input type="text"
+                   id="catalog-edit-input"
+                   required>
+
+        </div>
+
+        <div class="orders-actions">
+
+            <button type="button"
+                    id="catalog-cancel"
+                    class="orders-button orders-button-light">
+
+                Cancelar
+
+            </button>
+
+            <button type="submit" class="orders-button">
+                Guardar cambios
+            </button>
+
+        </div>
+
+    </form>
+
+</dialog>
+
+{% endblock %}
+
+{% block extra_js %}
+
+<script>
+
+const dialog = document.getElementById('catalog-dialog');
+const editForm = document.getElementById('catalog-edit-form');
+const editInput = document.getElementById('catalog-edit-input');
+const dialogTitle = document.getElementById('catalog-dialog-title');
+
+document.querySelectorAll('.catalog-edit').forEach(button => {
+
+    button.addEventListener('click', () => {
+
+        editForm.action = button.dataset.url;
+        editInput.name = button.dataset.field;
+        editInput.value = button.dataset.name;
+        editInput.maxLength = Number(button.dataset.limit);
+        dialogTitle.textContent = button.dataset.title;
+
+        dialog.showModal();
+
+        editInput.focus();
+        editInput.select();
+
+    });
+
+});
+
+document.getElementById('catalog-cancel').addEventListener('click', () => {
+
+    dialog.close();
+
+});
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,118 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Seguimiento de pedidos | Arte Kimichi{% endblock %}
+
+{% block extra_css %}
+<style>
+.tracking-page {
+    max-width: 760px;
+    margin: 35px auto;
+    text-align: center;
+}
+.tracking-decoration {
+    font-size: 55px;
+    color: var(--coral);
+}
+.tracking-card {
+    background: var(--paper);
+    border: 1px solid #f0d9ce;
+    border-radius: 25px;
+    padding: 40px 30px;
+    box-shadow: 0 12px 35px rgba(100,60,40,.07);
+}
+.tracking-page h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(30px, 5vw, 43px);
+    margin: 10px 0;
+}
+.tracking-subtitle {
+    color: #81736e;
+    margin-bottom: 30px;
+}
+.tracking-input {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid #e7c9bd;
+    border-radius: 13px;
+    font-size: 17px;
+    text-align: center;
+    letter-spacing: 3px;
+    box-sizing: border-box;
+    text-transform: uppercase;
+}
+.tracking-button {
+    margin-top: 16px;
+    width: 100%;
+    border: none;
+    border-radius: 13px;
+    padding: 16px;
+    background: var(--coral);
+    color: white;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+}
+.tracking-button:hover {
+    opacity: .88;
+}
+.tracking-note {
+    margin-top: 25px;
+    font-size: 13px;
+    color: #897e78;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="tracking-page">
+
+    <div class="tracking-decoration">✿</div>
+
+    <div class="tracking-card">
+
+        <p style="letter-spacing:3px; font-size:12px;">
+            ARTE KIMICHI · ESTUDIO CREATIVO
+        </p>
+
+        <h1>¿Dónde está tu pedido?</h1>
+
+        <p class="tracking-subtitle">
+            Cada creación tiene su propio camino.
+            ¡Descubrí cómo avanza la tuya!
+        </p>
+
+        <form method="post" action="{% url 'consultar_pedido' %}">
+            {% csrf_token %}
+
+            <label for="codigo">
+                Ingresá tu código de seguimiento
+            </label>
+
+            <input
+                type="text"
+                name="codigo"
+                id="codigo"
+                class="tracking-input"
+                placeholder="A1B2C3D4E5"
+                maxlength="10"
+                minlength="10"
+                pattern="[A-Fa-f0-9]{10}"
+                title="Ingresá el código de 10 caracteres"
+                required
+            >
+
+            <button type="submit" class="tracking-button">
+                Consultar mi pedido ✿
+            </button>
+        </form>
+
+        <p class="tracking-note">
+            Encontrarás tu código en el comprobante de tu pedido.
+            Si no lo tenés, contactate con nuestro estudio.
+        </p>
+
+    </div>
+
+</section>
+{% endblock %}

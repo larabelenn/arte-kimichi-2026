@@ -1,0 +1,149 @@
+﻿
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+    {% if object %}Editar pedido{% else %}Nuevo pedido{% endif %} | Arte Kimichi
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pedidos.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="orders-page orders-form-page">
+
+    <a href="{% url 'pedidos' %}" class="orders-back">
+        ← Volver a pedidos
+    </a>
+
+    <div class="orders-panel">
+
+        <header class="orders-form-title">
+
+            <span class="orders-label">EL TALLER / PEDIDOS</span>
+
+            <h1>
+
+                {% if object %}
+                    Editar creación.
+                {% else %}
+                    Una nueva creación.
+                {% endif %}
+
+            </h1>
+
+            <p>
+                Cada gran idea empieza con pequeños detalles.
+                Completá la información de este encargo.
+            </p>
+
+        </header>
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="orders-field-error">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <div class="orders-form-grid">
+
+                {% for field in form %}
+
+                    <div class="orders-field
+                        {% if field.name == 'descripcion' or field.name == 'titulo' or field.name == 'entregado' %}
+                            orders-field-wide
+                        {% endif %}">
+
+                        {% if field.name == 'entregado' %}
+
+                            <div class="orders-field-check">
+                                {{ field }}
+
+                                <label for="{{ field.id_for_label }}">
+                                    Marcar pedido como entregado
+                                </label>
+                            </div>
+
+                        {% else %}
+
+                            <label for="{{ field.id_for_label }}">
+
+                                {% if field.name == 'id_cliente_manual' %}
+                                    Cliente
+                                {% elif field.name == 'id_estado' %}
+                                    Estado del pedido
+                                {% elif field.name == 'titulo' %}
+                                    Nombre de la creación
+                                {% elif field.name == 'descripcion' %}
+                                    Descripción
+                                {% elif field.name == 'estado_pago' %}
+                                    Estado del pago
+                                {% elif field.name == 'fecha_estimada_entrega' %}
+                                    Fecha estimada de entrega
+                                {% else %}
+                                    {{ field.label }}
+                                {% endif %}
+
+                                {% if field.field.required %}*{% endif %}
+
+                            </label>
+
+                            {{ field }}
+
+                        {% endif %}
+
+                        {% if field.help_text %}
+                            <small class="orders-help">
+                                {{ field.help_text }}
+                            </small>
+                        {% endif %}
+
+                        {% for error in field.errors %}
+                            <span class="orders-field-error">
+                                {{ error }}
+                            </span>
+                        {% endfor %}
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+            <div class="orders-actions">
+
+                <button type="submit" class="orders-button">
+
+                    {% if object %}
+                        Guardar cambios
+                    {% else %}
+                        Crear pedido
+                    {% endif %}
+
+                    ✿
+
+                </button>
+
+                <a href="{% url 'pedidos' %}" class="orders-link">
+                    Cancelar
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <div class="orders-ending">
+        Las cosas bonitas llevan su tiempo.
+    </div>
+
+</section>
+
+{% endblock %}

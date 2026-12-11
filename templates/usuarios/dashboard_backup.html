@@ -1,0 +1,111 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Inicio | Arte Kimichi{% endblock %}
+
+{% block content %}
+
+<section class="welcome-section">
+
+    <div class="welcome-text">
+        <span class="eyebrow">✳ BIENVENIDA A TU ESPACIO CREATIVO</span>
+
+        <h1>
+            ¡Hola, {{ request.user.username }}!
+            <span class="title-decoration">✿</span>
+        </h1>
+
+        <p class="welcome-description">
+            Las ideas toman forma cuando les damos un espacio.
+            Este es el lugar donde organizamos, creamos y hacemos
+            realidad cada proyecto.
+        </p>
+
+        <div class="welcome-note">
+            <span>✎</span>
+            Un espacio para crear cosas bonitas.
+        </div>
+    </div>
+
+    <div class="welcome-art">
+        <div class="art-circle circle-pink"></div>
+        <div class="art-circle circle-yellow"></div>
+        <div class="art-circle circle-blue"></div>
+
+        <div class="art-center">
+            <span>✿</span>
+            <p>CREATE<br>WITH LOVE</p>
+        </div>
+
+        <span class="floating-star star-one">✳</span>
+        <span class="floating-star star-two">✧</span>
+        <span class="floating-star star-three">✿</span>
+    </div>
+
+</section>
+
+<section class="workspace-section">
+
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">TU TALLER DIGITAL</span>
+            <h2>¿Qué vamos a hacer hoy?</h2>
+        </div>
+        <span class="heading-decoration">✳</span>
+    </div>
+
+    <div class="workspace-grid">
+
+        <a href="#" class="workspace-card catalog-card">
+            <div class="card-top">
+                <span class="card-number">01</span>
+                <span class="card-icon">✿</span>
+            </div>
+
+            <div class="card-illustration">✧</div>
+
+            <h3>Catálogos</h3>
+            <p>Explorá y organizá tus creaciones, productos y colecciones.</p>
+
+            <span class="card-link">Explorar <span>↗</span></span>
+        </a>
+
+        <a href="#" class="workspace-card orders-card">
+            <div class="card-top">
+                <span class="card-number">02</span>
+                <span class="card-icon">♡</span>
+            </div>
+
+            <div class="card-illustration">✎</div>
+
+            <h3>Pedidos</h3>
+            <p>Organizá los encargos y mantené cada detalle bajo control.</p>
+
+            <span class="card-link">Ver pedidos <span>↗</span></span>
+        </a>
+
+        <a href="#" class="workspace-card tracking-card">
+            <div class="card-top">
+                <span class="card-number">03</span>
+                <span class="card-icon">✳</span>
+            </div>
+
+            <div class="card-illustration">⌁</div>
+
+            <h3>Seguimiento</h3>
+            <p>Seguí cada proyecto desde su inicio hasta su entrega.</p>
+
+            <span class="card-link">Ver seguimiento <span>↗</span></span>
+        </a>
+
+    </div>
+
+</section>
+
+<section class="quote-section">
+    <span>❝</span>
+    <p>Las cosas hechas a mano tienen un poquito de quien las crea.</p>
+    <span class="quote-flower">✿</span>
+</section>
+
+{% endblock %}

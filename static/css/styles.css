@@ -1,0 +1,500 @@
+
+/* =========================================
+   ARTE KIMICHI — EDITORIAL DESIGN
+   ========================================= */
+
+:root {
+    --cream: #faf7f2;
+    --paper: #fffdfb;
+    --pink: #f3e2e1;
+    --coral: #b77f86;
+    --yellow: #f6efdf;
+    --green: #dce5d9;
+    --blue: #e1e9eb;
+    --purple: #e9e0ed;
+    --brown: #80666a;
+    --dark: #4d4143;
+    --shadow: 0 12px 40px rgba(105, 75, 75, .06);
+}
+
+body {
+    background: var(--cream);
+    color: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+}
+
+h1, h2, h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+}
+
+a {
+    text-decoration: none;
+}
+
+button, input, select, textarea {
+    font-family: inherit;
+}
+
+/* HEADER */
+
+.site-header {
+    background: #fffdfb;
+    border: none;
+    border-bottom: 1px solid #eee4e2;
+    box-shadow: none;
+    border-radius: 0;
+    padding: 22px 5%;
+}
+
+.brand {
+    border: none;
+    box-shadow: none;
+    background: transparent;
+    color: #91666e;
+}
+
+.brand-symbol {
+    color: #bd8b92;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+.brand-name {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+}
+
+.brand-subtitle {
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+.main-nav a,
+.nav-logout {
+    font-size: 13px;
+    font-weight: 500;
+    color: #80666a;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+}
+
+.main-nav a:hover {
+    color: #b77f86;
+}
+
+.main-nav .nav-register {
+    padding: 12px 20px;
+    border-radius: 30px;
+    background: #f3e2e1;
+    color: #91666e;
+}
+
+.main-content {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 24px;
+}
+
+.site-footer {
+    border: none;
+    box-shadow: none;
+    background: transparent;
+    color: #a28c8e;
+    font-size: 12px;
+    padding: 28px;
+}
+
+/* PAGINA DE BIENVENIDA */
+
+.welcome-page {
+    max-width: 1050px;
+    margin: auto;
+}
+
+.welcome-hero {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: 85px 25px 70px;
+    background: #f5e8e6;
+    border-radius: 32px;
+}
+
+.editorial-label {
+    display: block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: #a77b81;
+}
+
+.welcome-hero h1 {
+    font-size: clamp(42px, 6vw, 76px);
+    font-weight: 400;
+    line-height: 1.1;
+    color: #76545d;
+    margin: 25px 0;
+}
+
+.welcome-hero h1 em {
+    color: #b58289;
+    font-weight: 400;
+}
+
+.welcome-hero p {
+    max-width: 490px;
+    margin: 0 auto;
+    color: #8b7378;
+    line-height: 1.9;
+    font-size: 15px;
+}
+
+.hero-signature {
+    display: block;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    color: #a77b81;
+    margin-top: 28px;
+    font-size: 19px;
+}
+
+.welcome-flower {
+    position: absolute;
+    color: #cfa7ad;
+    opacity: .24;
+    line-height: 1;
+    pointer-events: none;
+}
+
+.flower-left {
+    font-size: 230px;
+    left: -55px;
+    bottom: -50px;
+    transform: rotate(-15deg);
+}
+
+.flower-right {
+    font-size: 170px;
+    top: -35px;
+    right: -25px;
+    transform: rotate(20deg);
+}
+
+.welcome-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 24px;
+}
+
+.welcome-card {
+    padding: 38px;
+    border-radius: 26px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    box-shadow: var(--shadow);
+}
+
+.welcome-pink {
+    background: #fffdfb;
+}
+
+.welcome-cream {
+    background: #f6f0e5;
+}
+
+.welcome-icon {
+    font-size: 42px;
+    color: #bc9096;
+    margin: 22px 0 12px;
+}
+
+.welcome-card h2 {
+    font-size: 32px;
+    color: #76545d;
+    margin-bottom: 14px;
+}
+
+.welcome-card p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #8b7378;
+    margin-bottom: 25px;
+    flex-grow: 1;
+}
+
+.editorial-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 24px;
+    border: none;
+    border-radius: 30px;
+    background: #b58289;
+    color: white;
+    font-size: 13px;
+    font-weight: 500;
+    transition: .2s ease;
+}
+
+.editorial-button:hover {
+    background: #a37179;
+    transform: translateY(-2px);
+}
+
+.secondary-button {
+    background: #a58c79;
+}
+
+.secondary-button:hover {
+    background: #927a69;
+}
+
+.editorial-link,
+.welcome-note {
+    font-size: 12px;
+    color: #a28c8e;
+    margin-top: 16px;
+}
+
+.editorial-link {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.welcome-ending {
+    text-align: center;
+    padding: 45px 0 10px;
+    color: #b58289;
+}
+
+.welcome-ending span {
+    font-size: 30px;
+}
+
+.welcome-ending p {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    margin-top: 10px;
+}
+
+/* LOGIN Y REGISTRO */
+
+.auth-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: 1000px;
+    margin: 15px auto;
+    border-radius: 30px;
+    overflow: hidden;
+    background: #fffdfb;
+    box-shadow: var(--shadow);
+}
+
+.auth-decoration {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 65px 35px;
+    background: #f3e2e1;
+    min-height: 560px;
+}
+
+.auth-decoration h2 {
+    font-size: 43px;
+    line-height: 1.15;
+    color: #805d66;
+    margin: 24px 0;
+}
+
+.auth-decoration p {
+    color: #9a7a80;
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 280px;
+}
+
+.auth-flower {
+    font-size: 110px;
+    color: #c69aa2;
+    line-height: 1;
+    margin-bottom: 30px;
+}
+
+.auth-panel {
+    padding: 55px 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.auth-panel h1 {
+    font-size: 42px;
+    color: #76545d;
+    margin: 18px 0 12px;
+}
+
+.auth-intro {
+    color: #9a8488;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 28px;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.auth-field label {
+    display: block;
+    color: #80666a;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.auth-field input {
+    width: 100%;
+    border: 1px solid #eadcdd;
+    border-radius: 12px;
+    padding: 14px 16px;
+    background: #fcf9f8;
+    box-shadow: none;
+    font-size: 14px;
+    outline: none;
+    color: #4d4143;
+}
+
+.auth-field input:focus {
+    border-color: #bd8b92;
+    background: white;
+    box-shadow: 0 0 0 3px #f3e2e1;
+}
+
+.auth-field small {
+    display: block;
+    font-size: 11px;
+    line-height: 1.6;
+    color: #a28c8e;
+    margin-top: 6px;
+}
+
+.auth-submit {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 30px;
+    background: #b58289;
+    color: white;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: .2s;
+}
+
+.auth-submit:hover {
+    background: #a37179;
+}
+
+.auth-switch {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 13px;
+    color: #9a8488;
+}
+
+.auth-switch a {
+    color: #ad7780;
+    font-weight: 600;
+}
+
+.auth-error {
+    background: #fae9e9;
+    border-radius: 10px;
+    padding: 12px;
+    color: #a65d66;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+/* SUAVIZAR COMPONENTES EXISTENTES */
+
+.login-card,
+.dashboard-card,
+.cliente-card,
+.catalogo-card,
+.form-card {
+    border: 1px solid #eee4e2;
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+    background: var(--paper);
+}
+
+.form-control {
+    border: 1px solid #eadcdd;
+    border-radius: 10px;
+    box-shadow: none;
+}
+
+@media (max-width: 760px) {
+
+    .welcome-options,
+    .auth-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-hero {
+        padding: 65px 20px;
+    }
+
+    .welcome-card {
+        padding: 28px;
+    }
+
+    .auth-decoration {
+        min-height: auto;
+        padding: 35px 25px;
+    }
+
+    .auth-decoration h2 {
+        font-size: 30px;
+    }
+
+    .auth-flower {
+        font-size: 65px;
+        margin-bottom: 15px;
+    }
+
+    .auth-panel {
+        padding: 35px 25px;
+    }
+
+    .main-nav {
+        gap: 12px;
+        justify-content: center;
+    }
+
+    .site-header {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+}

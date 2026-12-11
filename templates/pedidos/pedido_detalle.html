@@ -1,0 +1,306 @@
+﻿
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ pedido.titulo }} | Arte Kimichi{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pedidos.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="orders-page">
+
+    <a href="{% url 'pedidos' %}" class="orders-back">
+        ← Volver a pedidos
+    </a>
+
+    <header class="orders-hero">
+
+        <div class="orders-hero-content">
+
+            <span class="orders-label">FICHA DE CREACIÓN</span>
+
+            <h1>{{ pedido.titulo }}</h1>
+
+            <p>
+                {{ pedido.descripcion|default:"Una nueva historia que está tomando forma."|linebreaksbr }}
+            </p>
+
+            <a href="{% url 'pedido_editar' pedido.pk %}"
+               class="orders-button">
+                Editar pedido
+            </a>
+
+        </div>
+
+        <span class="orders-flower">✿</span>
+
+    </header>
+
+    <div class="order-detail-grid">
+
+        <div>
+
+            <div class="orders-panel">
+
+                <span class="orders-label">01 / INFORMACIÓN GENERAL</span>
+
+                <h2 class="order-detail-title">
+                    Los detalles del encargo.
+                </h2>
+
+                <div class="order-detail-data">
+
+                    <div class="order-data-item">
+
+                        <strong>Cliente</strong>
+
+                        {{ pedido.id_cliente_manual.nombre_cliente|default:"Sin asignar" }}
+
+                    </div>
+
+                    <div class="order-data-item">
+
+                        <strong>Estado actual</strong>
+
+                        <span class="order-badge">
+                            {{ pedido.id_estado.nombre_estado }}
+                        </span>
+
+                    </div>
+
+                    <div class="order-data-item">
+
+                        <strong>Estado del pago</strong>
+
+                        <span class="order-badge
+                            {% if pedido.estado_pago == 'pagado' %}
+                                badge-green
+                            {% elif pedido.estado_pago == 'parcialmente_pagado' %}
+                                badge-yellow
+                            {% else %}
+                                badge-pink
+                            {% endif %}">
+
+                            {{ pedido.get_estado_pago_display }}
+
+                        </span>
+
+                    </div>
+
+                    <div class="order-data-item">
+
+                        <strong>Entrega</strong>
+
+                        {% if pedido.entregado %}
+                            <span class="order-badge badge-green">
+                                Entregado
+                            </span>
+                        {% else %}
+                            <span class="order-badge badge-yellow">
+                                Pendiente
+                            </span>
+                        {% endif %}
+
+                    </div>
+
+                    <div class="order-data-item">
+
+                        <strong>Fecha de inicio</strong>
+
+                        {{ pedido.fecha_inicio|date:"d/m/Y" }}
+
+                    </div>
+
+                    <div class="order-data-item">
+
+                        <strong>Entrega estimada</strong>
+
+                        {{ pedido.fecha_estimada_entrega|date:"d/m/Y"|default:"A confirmar" }}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="orders-panel">
+
+                <span class="orders-label">02 / ORGANIZACIÓN</span>
+
+                <h2 class="order-detail-title">Etiquetas.</h2>
+
+                <div class="order-tags">
+
+                    {% for etiqueta in pedido.etiquetas.all %}
+
+                        <span class="order-badge">
+                            {{ etiqueta.nombre }}
+                        </span>
+
+                    {% empty %}
+
+                        <p class="orders-muted">
+                            Este pedido todavía no tiene etiquetas.
+                        </p>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <aside>
+
+            <div class="order-code-card">
+
+                <span class="orders-label">PARA COMPARTIR</span>
+
+                <h2>Código de seguimiento.</h2>
+
+                <p>
+                    Compartí este código con tu cliente para
+                    que pueda acompañar el proceso de su pedido.
+                </p>
+
+                <span class="order-code" id="codigo-pedido">
+                    {{ pedido.codigo_unico }}
+                </span>
+
+                <button type="button"
+                        class="orders-button"
+                        id="copiar-codigo">
+                    Copiar código
+                </button>
+
+                <div class="order-copy-message"
+                     id="mensaje-copia"
+                     aria-live="polite"></div>
+
+            </div>
+
+            <div class="orders-panel">
+
+                <span class="orders-label">ACCIONES RÁPIDAS</span>
+
+                <div class="orders-actions">
+
+                    <a href="{% url 'pedido_editar' pedido.pk %}"
+                       class="orders-button orders-button-light">
+                        Editar información
+                    </a>
+
+                    <a href="{% url 'progresos' %}"
+                       class="orders-link">
+                        Gestionar avances →
+                    </a>
+
+                    <a href="{% url 'pedido_eliminar' pedido.pk %}"
+                       class="orders-link"
+                       style="color:#a65d66;">
+                        Eliminar pedido
+                    </a>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+    <div class="orders-panel">
+
+        <span class="orders-label">03 / DETRÁS DE CADA DETALLE</span>
+
+        <h2 class="order-detail-title">
+            Una creación que toma forma.
+        </h2>
+
+        <div class="order-progress-gallery">
+
+            {% for progreso in pedido.progresos.all %}
+
+                <article class="order-progress-item">
+
+                    {% if progreso.imagen %}
+
+                        <a href="{{ progreso.imagen.url }}"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            <img src="{{ progreso.imagen.url }}"
+                                 alt="Avance de {{ pedido.titulo }}"
+                                 loading="lazy">
+
+                        </a>
+
+                    {% endif %}
+
+                    <div class="order-progress-description">
+
+                        <small>{{ progreso.fecha|date:"d/m/Y" }}</small>
+
+                        <p>{{ progreso.descripcion }}</p>
+
+                    </div>
+
+                </article>
+
+            {% empty %}
+
+                <p class="orders-muted">
+                    Todavía no registraste avances para este pedido.
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+        <div class="orders-actions">
+
+            <a href="{% url 'progreso_crear' %}"
+               class="orders-button">
+                + Registrar avance
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="orders-ending">
+        ✿ Hecho con amor, de principio a fin.
+    </div>
+
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+
+<script>
+document.getElementById('copiar-codigo').addEventListener('click', async function () {
+
+    const codigo = document.getElementById('codigo-pedido').textContent.trim();
+    const mensaje = document.getElementById('mensaje-copia');
+
+    try {
+        await navigator.clipboard.writeText(codigo);
+
+        mensaje.textContent = '¡Código copiado!';
+        this.textContent = 'Copiado ✓';
+
+    } catch (error) {
+
+        mensaje.textContent = 'Seleccioná el código y copialo manualmente.';
+
+    }
+
+});
+</script>
+
+{% endblock %}

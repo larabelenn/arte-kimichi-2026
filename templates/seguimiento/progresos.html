@@ -1,0 +1,244 @@
+﻿
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Avances | Arte Kimichi{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pedidos.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="orders-page progress-page">
+
+    <header class="orders-hero">
+
+        <div class="orders-hero-content">
+
+            <span class="orders-label">
+                EL TALLER / BITÁCORA CREATIVA
+            </span>
+
+            <h1>La belleza del <em>proceso.</em></h1>
+
+            <p>
+                Cada pequeño paso también merece ser recordado.
+                Guardá los momentos que dan vida a tus creaciones.
+            </p>
+
+            <a href="{% url 'progreso_crear' %}"
+               class="orders-button">
+                + Registrar avance
+            </a>
+
+        </div>
+
+        <span class="orders-flower">✿</span>
+
+    </header>
+
+    <div class="orders-heading">
+
+        <div>
+
+            <span class="orders-label">
+                PEQUEÑOS MOMENTOS DEL TALLER
+            </span>
+
+            <h2>Diario de creaciones.</h2>
+
+        </div>
+
+        <span class="orders-count">
+            {{ cantidad_progresos }} avance{{ cantidad_progresos|pluralize }}
+        </span>
+
+    </div>
+
+    <div class="orders-panel">
+
+        <form method="get" class="progress-filters">
+
+            <div class="orders-field">
+
+                <label for="q">Buscar un avance</label>
+
+                <input type="search"
+                       name="q"
+                       id="q"
+                       value="{{ request.GET.q }}"
+                       placeholder="Nombre, código o descripción...">
+
+            </div>
+
+            <div class="orders-field">
+
+                <label for="pedido">Pedido</label>
+
+                <select name="pedido" id="pedido">
+
+                    <option value="">Todos los pedidos</option>
+
+                    {% for pedido in pedidos_disponibles %}
+
+                        <option value="{{ pedido.pk }}"
+                            {% if request.GET.pedido == pedido.pk|stringformat:"s" %}
+                                selected
+                            {% endif %}>
+
+                            {{ pedido.titulo }}
+
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <button type="submit" class="orders-button">
+                Buscar
+            </button>
+
+            <a href="{% url 'progresos' %}" class="orders-link">
+                Limpiar
+            </a>
+
+        </form>
+
+    </div>
+
+    <div class="progress-grid">
+
+        {% for progreso in progresos %}
+
+            <article class="progress-card">
+
+                {% if progreso.imagen %}
+
+                    <a href="{{ progreso.imagen.url }}"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="progress-photo">
+
+                        <img src="{{ progreso.imagen.url }}"
+                             alt="Avance de {{ progreso.id_pedido.titulo }}"
+                             loading="lazy">
+
+                    </a>
+
+                {% else %}
+
+                    <div class="progress-photo">
+
+                        <div class="progress-placeholder">
+
+                            <span>✿</span>
+                            <small>UN MOMENTO CREATIVO</small>
+
+                        </div>
+
+                    </div>
+
+                {% endif %}
+
+                <div class="progress-card-content">
+
+                    <span class="progress-date">
+
+                        {{ progreso.fecha|date:"d M Y"|upper }}
+                        · REGISTRO {{ forloop.counter|stringformat:"02d" }}
+
+                    </span>
+
+                    <h3>{{ progreso.id_pedido.titulo }}</h3>
+
+                    <span class="progress-code">
+                        {{ progreso.id_pedido.codigo_unico }}
+                    </span>
+
+                    <div class="progress-description">
+
+                        {{ progreso.descripcion|linebreaksbr }}
+
+                    </div>
+
+                    <div class="progress-card-actions">
+
+                        <a href="{% url 'progreso_editar' progreso.pk %}"
+                           class="orders-link">
+
+                            Editar avance →
+
+                        </a>
+
+                        <a href="{% url 'progreso_eliminar' progreso.pk %}"
+                           class="order-icon-button order-delete"
+                           title="Eliminar avance"
+                           aria-label="Eliminar avance">
+
+                            <svg viewBox="0 0 24 24">
+
+                                <path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/>
+
+                            </svg>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        {% empty %}
+
+            <div class="orders-empty progress-empty">
+
+                <span>♡</span>
+
+                {% if request.GET.q or request.GET.pedido %}
+
+                    <h3>No encontramos avances.</h3>
+
+                    <p>Probá cambiando los filtros de búsqueda.</p>
+
+                    <a href="{% url 'progresos' %}"
+                       class="orders-button orders-button-light">
+
+                        Ver todos los avances
+
+                    </a>
+
+                {% else %}
+
+                    <h3>Una historia por comenzar.</h3>
+
+                    <p>
+                        Registrá el primer momento de una creación
+                        y compartí su evolución con tu cliente.
+                    </p>
+
+                    <a href="{% url 'progreso_crear' %}"
+                       class="orders-button">
+
+                        + Registrar primer avance
+
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+    <div class="orders-ending">
+        ✿ El proceso también es una obra de arte.
+    </div>
+
+</section>
+
+{% endblock %}

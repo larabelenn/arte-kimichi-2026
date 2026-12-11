@@ -1,0 +1,317 @@
+﻿
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Pedidos | Arte Kimichi{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pedidos.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="orders-page">
+
+    <header class="orders-hero">
+
+        <div class="orders-hero-content">
+
+            <span class="orders-label">EL TALLER / PEDIDOS</span>
+
+            <h1>Creaciones <em>en camino.</em></h1>
+
+            <p>
+                Cada encargo tiene su propia historia.
+                Organizá tus pedidos y acompañá cada detalle.
+            </p>
+
+            <a href="{% url 'pedido_crear' %}" class="orders-button">
+                + Nuevo pedido
+            </a>
+
+        </div>
+
+        <span class="orders-flower">✿</span>
+
+    </header>
+
+    <div class="orders-heading">
+
+        <div>
+            <span class="orders-label">TU AGENDA DE ENCARGOS</span>
+            <h2>Todos los pedidos</h2>
+        </div>
+
+        <span class="orders-count">
+            {{ cantidad_pedidos }} pedido{{ cantidad_pedidos|pluralize }}
+        </span>
+
+    </div>
+
+    <div class="orders-panel">
+
+        <form method="get">
+
+            <div class="orders-filters">
+
+                <div class="orders-field">
+                    <label for="q">Buscar pedido</label>
+                    <input type="search"
+                           id="q"
+                           name="q"
+                           value="{{ request.GET.q }}"
+                           placeholder="Título, cliente o código...">
+                </div>
+
+                <div class="orders-field">
+
+                    <label for="estado">Estado</label>
+
+                    <select id="estado" name="estado">
+
+                        <option value="">Todos los estados</option>
+
+                        {% for estado in estados_pedido %}
+                            <option value="{{ estado.pk }}"
+                                {% if request.GET.estado == estado.pk|stringformat:"s" %}selected{% endif %}>
+                                {{ estado.nombre_estado }}
+                            </option>
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                <div class="orders-field">
+
+                    <label for="pago">Pago</label>
+
+                    <select id="pago" name="pago">
+
+                        <option value="">Todos los pagos</option>
+
+                        {% for valor, etiqueta in estados_pago %}
+                            <option value="{{ valor }}"
+                                {% if request.GET.pago == valor %}selected{% endif %}>
+                                {{ etiqueta }}
+                            </option>
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                <div class="orders-field">
+
+                    <label for="entregado">Entrega</label>
+
+                    <select id="entregado" name="entregado">
+
+                        <option value="">Todas</option>
+
+                        <option value="no"
+                            {% if request.GET.entregado == 'no' %}selected{% endif %}>
+                            Pendientes
+                        </option>
+
+                        <option value="si"
+                            {% if request.GET.entregado == 'si' %}selected{% endif %}>
+                            Entregados
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="orders-actions">
+
+                <button type="submit" class="orders-button">
+                    Aplicar filtros
+                </button>
+
+                <a href="{% url 'pedidos' %}" class="orders-link">
+                    Limpiar filtros
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <div class="orders-panel">
+
+        {% if pedidos %}
+
+            <div class="orders-table-wrap">
+
+                <table class="orders-table">
+
+                    <thead>
+                        <tr>
+                            <th>Pedido</th>
+                            <th>Cliente</th>
+                            <th>Estado</th>
+                            <th>Pago</th>
+                            <th>Entrega estimada</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for pedido in pedidos %}
+
+                            <tr>
+
+                                <td>
+                                    <div class="order-name">
+
+                                        <span class="order-symbol">✿</span>
+
+                                        <div>
+
+                                            <a href="{% url 'pedido_detalle' pedido.pk %}">
+                                                <strong>{{ pedido.titulo }}</strong>
+                                            </a>
+
+                                            <small>#{{ pedido.codigo_unico }}</small>
+
+                                        </div>
+
+                                    </div>
+                                </td>
+
+                                <td>
+                                    {{ pedido.id_cliente_manual.nombre_cliente|default:"Sin asignar" }}
+                                </td>
+
+                                <td>
+
+                                    <span class="order-badge {% if pedido.entregado %}badge-green{% endif %}">
+                                        {{ pedido.id_estado.nombre_estado }}
+                                    </span>
+
+                                </td>
+
+                                <td>
+
+                                    <span class="order-badge
+                                        {% if pedido.estado_pago == 'pagado' %}
+                                            badge-green
+                                        {% elif pedido.estado_pago == 'parcialmente_pagado' %}
+                                            badge-yellow
+                                        {% else %}
+                                            badge-pink
+                                        {% endif %}">
+
+                                        {{ pedido.get_estado_pago_display }}
+
+                                    </span>
+
+                                </td>
+
+                                <td>
+
+                                    {% if pedido.entregado %}
+
+                                        <span class="order-badge badge-green">
+                                            Entregado
+                                        </span>
+
+                                    {% else %}
+
+                                        {{ pedido.fecha_estimada_entrega|date:"d/m/Y"|default:"A confirmar" }}
+
+                                    {% endif %}
+
+                                </td>
+
+                                <td>
+
+                                    <div class="order-row-actions">
+
+                                        <a href="{% url 'pedido_detalle' pedido.pk %}"
+                                           class="order-icon-button"
+                                           title="Ver detalle"
+                                           aria-label="Ver detalle">
+
+                                            <svg viewBox="0 0 24 24">
+                                                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/>
+                                                <circle cx="12" cy="12" r="3"/>
+                                            </svg>
+
+                                        </a>
+
+                                        <a href="{% url 'pedido_editar' pedido.pk %}"
+                                           class="order-icon-button"
+                                           title="Editar pedido"
+                                           aria-label="Editar pedido">
+
+                                            <svg viewBox="0 0 24 24">
+                                                <path d="m15 5 4 4M4 20l4-1 12-12-4-4L4 15z"/>
+                                            </svg>
+
+                                        </a>
+
+                                        <a href="{% url 'pedido_eliminar' pedido.pk %}"
+                                           class="order-icon-button order-delete"
+                                           title="Eliminar pedido"
+                                           aria-label="Eliminar pedido">
+
+                                            <svg viewBox="0 0 24 24">
+                                                <path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/>
+                                            </svg>
+
+                                        </a>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        {% else %}
+
+            <div class="orders-empty">
+
+                <span>♡</span>
+
+                <h3>No encontramos pedidos.</h3>
+
+                <p>
+                    Probá cambiando los filtros o empezá
+                    una nueva creación.
+                </p>
+
+                <a href="{% url 'pedidos' %}" class="orders-button orders-button-light">
+                    Ver todos
+                </a>
+
+                <a href="{% url 'pedido_crear' %}" class="orders-button">
+                    + Nuevo pedido
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+    <div class="orders-ending">
+        ✿ Cada detalle cuenta.
+    </div>
+
+</section>
+
+{% endblock %}

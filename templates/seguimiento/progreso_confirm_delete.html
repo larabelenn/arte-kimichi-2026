@@ -1,0 +1,89 @@
+﻿
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Eliminar avance | Arte Kimichi{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pedidos.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="orders-page orders-delete-page">
+
+    <div class="orders-panel">
+
+        <div class="orders-delete-symbol">×</div>
+
+        <span class="orders-label">
+            EL TALLER / BITÁCORA CREATIVA
+        </span>
+
+        <h1>¿Eliminar este momento?</h1>
+
+        <p>
+            Estás por eliminar un avance del pedido
+            <strong>{{ object.id_pedido.titulo }}</strong>.
+        </p>
+
+        {% if object.imagen %}
+
+            <img src="{{ object.imagen.url }}"
+                 alt="Fotografía del avance"
+                 class="progress-delete-photo">
+
+        {% endif %}
+
+        <p class="progress-description">
+
+            {{ object.descripcion|truncatechars:180 }}
+
+        </p>
+
+        <div class="orders-warning">
+
+            Este registro dejará de aparecer en tu bitácora
+            y en el seguimiento del cliente.
+
+            El pedido asociado no se eliminará.
+
+            Esta acción no se puede deshacer.
+
+        </div>
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            <div class="orders-actions">
+
+                <a href="{% url 'progresos' %}"
+                   class="orders-button orders-button-light">
+
+                    No, conservar avance
+
+                </a>
+
+                <button type="submit"
+                        class="orders-button orders-button-danger">
+
+                    Sí, eliminar
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <a href="{% url 'progresos' %}" class="orders-link">
+
+        ← Volver a mi bitácora
+
+    </a>
+
+</section>
+
+{% endblock %}

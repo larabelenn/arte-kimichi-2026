@@ -1,0 +1,104 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Arte Kimichi | Estudio creativo{% endblock %}
+
+{% block content %}
+
+<section class="welcome-page">
+
+    <div class="welcome-hero">
+
+        <div class="welcome-flower flower-left">✿</div>
+        <div class="welcome-flower flower-right">✿</div>
+
+        <span class="editorial-label">
+            UN PEQUEÑO UNIVERSO CREATIVO
+        </span>
+
+        <h1>
+            Las cosas bonitas<br>
+            <em>llevan su tiempo.</em>
+        </h1>
+
+        <p>
+            Cada creación tiene una historia. En Arte Kimichi
+            queremos que seas parte de ella, desde la primera
+            idea hasta el último detalle.
+        </p>
+
+        <span class="hero-signature">
+            Con amor, Kimichi ♡
+        </span>
+
+    </div>
+
+    <div class="welcome-options">
+
+        <article class="welcome-card welcome-pink">
+
+            <span class="editorial-label">01 / PARA ARTISTAS</span>
+
+            <div class="welcome-icon">♡</div>
+
+            <h2>Mi pequeño rincón</h2>
+
+            <p>
+                Un espacio para organizar tus pedidos,
+                conocer sus avances y acompañar cada creación.
+            </p>
+
+            {% if user.is_authenticated %}
+
+                <a href="{% url 'dashboard' %}" class="editorial-button">
+        Ir a mi taller ?
+    </a>
+
+            {% else %}
+
+                <a href="{% url 'login' %}" class="editorial-button">
+                    Iniciar sesión →
+                </a>
+
+                <a href="{% url 'registro' %}" class="editorial-link">
+                    Todavía no tengo cuenta
+                </a>
+
+            {% endif %}
+
+        </article>
+
+        <article class="welcome-card welcome-cream">
+
+            <span class="editorial-label">02 / EN PROCESO</span>
+
+            <div class="welcome-icon">✧</div>
+
+            <h2>¿Cómo va mi pedido?</h2>
+
+            <p>
+                Descubrí en qué etapa se encuentra tu pedido
+                utilizando tu código de seguimiento.
+            </p>
+
+            <a href="{% url 'seguimiento_publico' %}"
+               class="editorial-button secondary-button">
+                Buscar mi pedido →
+            </a>
+
+            <span class="welcome-note">
+                No necesitás tener una cuenta.
+            </span>
+
+        </article>
+
+    </div>
+
+    <div class="welcome-ending">
+        <span>✿</span>
+        <p>La magia también está en el proceso.</p>
+    </div>
+
+</section>
+
+{% endblock %}

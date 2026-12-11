@@ -1,0 +1,77 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Eliminar cliente | Arte Kimichi{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pedidos.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="orders-page orders-delete-page">
+
+    <div class="orders-panel">
+
+        <div class="orders-delete-symbol">×</div>
+
+        <span class="orders-label">
+            EL TALLER / CLIENTES
+        </span>
+
+        <h1>¿Eliminar este contacto?</h1>
+
+        <p>
+            Estás por quitar a
+            <strong>{{ object.nombre_cliente }}</strong>
+            de tu agenda de clientes.
+        </p>
+
+        {% if object.email %}
+
+            <p style="margin-top:10px;">
+                {{ object.email }}
+            </p>
+
+        {% endif %}
+
+        <div class="orders-warning">
+
+            Se eliminarán los datos y las notas de este cliente.
+            Los pedidos asociados se conservarán, pero quedarán
+            sin este cliente asignado.
+
+            Esta acción no se puede deshacer.
+
+        </div>
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            <div class="orders-actions">
+
+                <a href="{% url 'clientes' %}"
+                   class="orders-button orders-button-light">
+                    No, conservar contacto
+                </a>
+
+                <button type="submit"
+                        class="orders-button orders-button-danger">
+                    Sí, eliminar
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <a href="{% url 'clientes' %}" class="orders-link">
+        ← Volver a mi agenda
+    </a>
+
+</section>
+
+{% endblock %}

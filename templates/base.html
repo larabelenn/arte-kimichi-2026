@@ -1,0 +1,320 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Arte Kimichi{% endblock %}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <link rel="stylesheet" href="{% static 'css/editorial.css' %}">
+
+    <style>
+
+        .kimichi-header {
+            background: #fffdfb;
+            border: none;
+            border-bottom: 1px solid #eee4e2;
+            box-shadow: none;
+            border-radius: 0;
+            padding: 0;
+            display: block;
+        }
+
+        .kimichi-header-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            padding: 22px 5%;
+        }
+
+        .kimichi-header .brand {
+            background: transparent;
+            border: none;
+            box-shadow: none;
+        }
+
+        .kimichi-navigation {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 35px;
+            padding: 17px 5%;
+            border-top: 1px solid #f3ebe8;
+        }
+
+        .kimichi-navigation a {
+            color: #80666a;
+            font-size: 13px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: color .2s ease;
+            padding: 5px 0;
+        }
+
+        .kimichi-navigation a:hover {
+            color: #b58289;
+        }
+
+        .kimichi-navigation a.active {
+            color: #ad7780;
+            border-bottom: 1px solid #b58289;
+        }
+
+        .kimichi-account {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .kimichi-user {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #80666a;
+            font-size: 12px;
+        }
+
+        .kimichi-avatar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #f3e2e1;
+            color: #ad7780;
+            font-family: 'Fraunces', serif;
+            font-size: 17px;
+        }
+
+        .kimichi-logout-form {
+            margin: 0;
+            padding-left: 22px;
+            border-left: 1px solid #eee4e2;
+        }
+
+        .kimichi-logout {
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            color: #a28c8e;
+            padding: 8px 0;
+            font-size: 11px;
+            font-weight: 400;
+            cursor: pointer;
+            transition: color .2s ease;
+        }
+
+        .kimichi-logout:hover {
+            color: #a65d66;
+        }
+
+        .kimichi-public-links {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .kimichi-public-links a {
+            font-size: 13px;
+            color: #80666a;
+            text-decoration: none;
+        }
+
+        .kimichi-public-links .kimichi-register {
+            background: #f3e2e1;
+            border-radius: 30px;
+            padding: 12px 20px;
+            color: #91666e;
+        }
+
+        @media (max-width: 650px) {
+
+            .kimichi-header-top {
+                flex-wrap: wrap;
+                gap: 15px;
+                padding: 20px;
+            }
+
+            .kimichi-navigation {
+                gap: 18px;
+                padding: 15px;
+            }
+
+            .kimichi-navigation a {
+                font-size: 12px;
+            }
+
+            .kimichi-account {
+                gap: 12px;
+            }
+
+            .kimichi-user-name {
+                display: none;
+            }
+
+            .kimichi-logout-form {
+                padding-left: 12px;
+            }
+
+            .kimichi-public-links {
+                gap: 15px;
+            }
+        }
+
+    </style>
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+<div class="site-wrapper">
+
+    <header class="site-header kimichi-header">
+
+        <div class="kimichi-header-top">
+
+            <!-- LOGO -->
+
+            {% if user.is_authenticated %}
+                <a href="{% url 'dashboard' %}" class="brand">
+            
+            {% else %}
+                <a href="{% url 'inicio' %}" class="brand">
+            {% endif %}
+
+                <span class="brand-symbol">✿</span>
+                <span class="brand-name">arte kimichi</span>
+                <span class="brand-subtitle">ESTUDIO CREATIVO</span>
+
+            </a>
+
+            {% if user.is_authenticated %}
+
+                <!-- CUENTA Y CIERRE DE SESION -->
+
+                <div class="kimichi-account">
+
+                    <div class="kimichi-user">
+
+                        <span class="kimichi-avatar">
+                            {{ user.first_name|default:user.username|slice:":1"|upper }}
+                        </span>
+
+                        <span class="kimichi-user-name">
+                            {{ user.first_name|default:user.username }}
+                        </span>
+
+                    </div>
+
+                    <form method="post"
+                          action="{% url 'logout' %}"
+                          class="kimichi-logout-form">
+
+                        {% csrf_token %}
+
+                        <button type="submit" class="kimichi-logout">
+                            Cerrar sesión ↗
+                        </button>
+
+                    </form>
+
+                </div>
+
+            {% else %}
+
+                <!-- NAVEGACION PUBLICA -->
+
+                <nav class="kimichi-public-links">
+
+                    <a href="{% url 'inicio' %}">Inicio</a>
+
+                    <a href="{% url 'seguimiento_publico' %}">
+                        Seguimiento
+                    </a>
+
+                    <a href="{% url 'login' %}">
+                        Ingresar
+                    </a>
+
+                    <a href="{% url 'registro' %}"
+                       class="kimichi-register">
+                        Crear cuenta
+                    </a>
+
+                </nav>
+
+            {% endif %}
+
+        </div>
+
+        {% if user.is_authenticated %}
+
+            
+
+                <!-- NAVEGACION DEL PERSONAL -->
+
+                <nav class="kimichi-navigation">
+
+                    <a href="{% url 'dashboard' %}"
+                       class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+                        Mi taller
+                    </a>
+
+                    <a href="{% url 'pedidos' %}"
+                       class="{% if '/pedidos/' in request.path %}active{% endif %}">
+                        Pedidos
+                    </a>
+
+                    <a href="{% url 'clientes' %}"
+                       class="{% if '/clientes/' in request.path %}active{% endif %}">
+                        Clientes
+                    </a>
+
+                    <a href="{% url 'catalogos:inicio' %}"
+                       class="{% if '/catalogos/' in request.path %}active{% endif %}">
+                        Catálogos
+                    </a>
+
+                    <a href="{% url 'progresos' %}"
+                       class="{% if '/seguimiento/' in request.path %}active{% endif %}">
+                        Avances
+                    </a>
+
+                </nav>
+
+            
+
+        {% endif %}
+
+    </header>
+
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <span>Pequeñas cosas hechas con mucho amor.</span>
+        <span>Arte Kimichi © 2026</span>
+    </footer>
+
+</div>
+
+<script src="{% static 'js/main.js' %}"></script>
+
+{% block extra_js %}{% endblock %}
+
+</body>
+</html>

@@ -1,0 +1,258 @@
+﻿
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+    {% if object %}Editar avance{% else %}Nuevo avance{% endif %} | Arte Kimichi
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pedidos.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="orders-page">
+
+    <a href="{% url 'progresos' %}" class="orders-back">
+        ← Volver a mi bitácora
+    </a>
+
+    <div class="orders-panel">
+
+        <header class="orders-form-title">
+
+            <span class="orders-label">
+                EL TALLER / BITÁCORA CREATIVA
+            </span>
+
+            <h1>
+
+                {% if object %}
+                    Editar un momento.
+                {% else %}
+                    Un pequeño gran paso.
+                {% endif %}
+
+            </h1>
+
+            <p>
+                Contá cómo evoluciona tu creación y guardá
+                una fotografía de este momento.
+            </p>
+
+        </header>
+
+        <form method="post" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+
+                <div class="orders-field-error">
+                    {{ form.non_field_errors }}
+                </div>
+
+            {% endif %}
+
+            <div class="progress-form-layout">
+
+                <div class="progress-form-fields">
+
+                    <div class="orders-field">
+
+                        <label for="{{ form.id_pedido.id_for_label }}">
+                            Pedido asociado *
+                        </label>
+
+                        {{ form.id_pedido }}
+
+                        {% for error in form.id_pedido.errors %}
+                            <span class="orders-field-error">
+                                {{ error }}
+                            </span>
+                        {% endfor %}
+
+                    </div>
+
+                    <div class="orders-field">
+
+                        <label for="{{ form.descripcion.id_for_label }}">
+                            ¿Qué cambió hoy? *
+                        </label>
+
+                        {{ form.descripcion }}
+
+                        <small class="orders-help">
+                            Describí los cambios, detalles o etapas
+                            que quieras compartir con tu cliente.
+                        </small>
+
+                        {% for error in form.descripcion.errors %}
+                            <span class="orders-field-error">
+                                {{ error }}
+                            </span>
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+                <div class="progress-upload">
+
+                    <h3>Una imagen del proceso.</h3>
+
+                    <p>
+                        Agregá una fotografía para conservar
+                        este pequeño momento creativo.
+                    </p>
+
+                    <div class="progress-preview">
+
+                        <img id="preview-image"
+                             {% if object.imagen %}
+                                 src="{{ object.imagen.url }}"
+                             {% else %}
+                                 hidden
+                             {% endif %}
+                             alt="Vista previa del avance">
+
+                        <div id="preview-placeholder"
+                             class="progress-placeholder"
+                             {% if object.imagen %}hidden{% endif %}>
+
+                            <span>✿</span>
+                            <small>TU FOTOGRAFÍA AQUÍ</small>
+
+                        </div>
+
+                    </div>
+
+                    <div class="orders-field">
+
+                        <label for="{{ form.imagen.id_for_label }}">
+                            Fotografía (opcional)
+                        </label>
+
+                        {{ form.imagen }}
+
+                        {% for error in form.imagen.errors %}
+
+                            <span class="orders-field-error">
+                                {{ error }}
+                            </span>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="orders-actions">
+
+                <button type="submit" class="orders-button">
+
+                    {% if object %}
+                        Guardar cambios
+                    {% else %}
+                        Registrar avance
+                    {% endif %}
+
+                    ✿
+
+                </button>
+
+                <a href="{% url 'progresos' %}"
+                   class="orders-link">
+
+                    Cancelar
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <div class="orders-ending">
+        Cada creación tiene una historia que contar.
+    </div>
+
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+
+<script>
+
+const imageInput = document.getElementById('id_imagen');
+const preview = document.getElementById('preview-image');
+const placeholder = document.getElementById('preview-placeholder');
+const clearImage = document.getElementById('imagen-clear_id');
+
+const originalImage = preview.getAttribute('src');
+let previewUrl = null;
+
+function updatePreview() {
+
+    if (previewUrl) {
+        URL.revokeObjectURL(previewUrl);
+        previewUrl = null;
+    }
+
+    const file = imageInput.files[0];
+
+    if (file && file.type.startsWith('image/')) {
+
+        previewUrl = URL.createObjectURL(file);
+        preview.src = previewUrl;
+        preview.hidden = false;
+        placeholder.hidden = true;
+
+    } else if (originalImage && !(clearImage && clearImage.checked)) {
+
+        preview.src = originalImage;
+        preview.hidden = false;
+        placeholder.hidden = true;
+
+    } else {
+
+        preview.removeAttribute('src');
+        preview.hidden = true;
+        placeholder.hidden = false;
+
+    }
+
+}
+
+imageInput.addEventListener('change', () => {
+
+    if (imageInput.files.length && clearImage) {
+        clearImage.checked = false;
+    }
+
+    updatePreview();
+
+});
+
+if (clearImage) {
+
+    clearImage.addEventListener('change', () => {
+
+        if (clearImage.checked) {
+            imageInput.value = '';
+        }
+
+        updatePreview();
+
+    });
+
+}
+
+</script>
+
+{% endblock %}

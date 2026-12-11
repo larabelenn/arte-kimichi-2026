@@ -1,0 +1,89 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Crear cuenta | Arte Kimichi{% endblock %}
+
+{% block content %}
+
+<section class="auth-layout">
+
+    <div class="auth-decoration">
+
+        <span class="auth-flower">✿</span>
+
+        <span class="editorial-label">
+            TU PEQUEÑO UNIVERSO
+        </span>
+
+        <h2>
+            Las historias lindas<br>
+            <em>empiezan acá.</em>
+        </h2>
+
+        <p>
+            Creá tu espacio personal y acompañá cada etapa
+            de tus pedidos, desde la idea hasta el resultado final.
+        </p>
+
+    </div>
+
+    <div class="auth-panel">
+
+        <span class="editorial-label">EMPECEMOS</span>
+
+        <h1>Creá tu cuenta.</h1>
+
+        <p class="auth-intro">
+            Un pequeño rincón pensado especialmente para vos.
+        </p>
+
+        <form method="post" class="auth-form">
+
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="auth-error">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            {% for field in form %}
+
+                <div class="auth-field">
+
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% for error in field.errors %}
+                        <div class="auth-error">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
+
+                </div>
+
+            {% endfor %}
+
+            <button type="submit" class="auth-submit">
+                Crear mi cuenta →
+            </button>
+
+        </form>
+
+        <p class="auth-switch">
+            ¿Ya tenés cuenta?
+            <a href="{% url 'login' %}">Iniciá sesión</a>
+        </p>
+
+        <p class="auth-switch">
+            <a href="{% url 'inicio' %}">← Volver al inicio</a>
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,68 @@
+﻿
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Eliminar pedido | Arte Kimichi{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pedidos.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="orders-page orders-delete-page">
+
+    <div class="orders-panel">
+
+        <div class="orders-delete-symbol">×</div>
+
+        <span class="orders-label">EL TALLER / PEDIDOS</span>
+
+        <h1>¿Eliminar esta creación?</h1>
+
+        <p>
+            Estás por eliminar el pedido
+            <strong>{{ object.titulo }}</strong>.
+        </p>
+
+        <p style="margin-top:10px;">
+            Código: #{{ object.codigo_unico }}
+        </p>
+
+        <div class="orders-warning">
+
+            Esta acción eliminará permanentemente el pedido
+            y sus registros de seguimiento asociados.
+            No se puede deshacer.
+
+        </div>
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            <div class="orders-actions">
+
+                <a href="{% url 'pedido_detalle' object.pk %}"
+                   class="orders-button orders-button-light">
+                    No, conservar pedido
+                </a>
+
+                <button type="submit"
+                        class="orders-button orders-button-danger">
+                    Sí, eliminar
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <a href="{% url 'pedidos' %}" class="orders-link">
+        ← Volver a todos los pedidos
+    </a>
+
+</section>
+
+{% endblock %}

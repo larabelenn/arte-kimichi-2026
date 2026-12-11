@@ -1,0 +1,828 @@
+﻿
+{% extends 'base.html' %}
+
+{% block title %}Mi taller | Arte Kimichi{% endblock %}
+
+{% block extra_css %}
+<style>
+
+/* DASHBOARD EDITORIAL */
+
+.studio-dashboard {
+    max-width: 1150px;
+    margin: 0 auto;
+}
+
+.studio-dashboard h1,
+.studio-dashboard h2,
+.studio-dashboard h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    color: #76545d;
+}
+
+.studio-dashboard a {
+    text-decoration: none;
+}
+
+.studio-label {
+    display: block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    color: #a77b81;
+}
+
+/* BIENVENIDA */
+
+.studio-hero {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 290px;
+    background: #f3e2e1;
+    border-radius: 30px;
+    padding: 45px;
+}
+
+.studio-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 600px;
+}
+
+.studio-hero h1 {
+    font-size: clamp(38px, 5vw, 58px);
+    line-height: 1.15;
+    margin: 20px 0 15px;
+}
+
+.studio-hero h1 em {
+    font-weight: 400;
+    color: #b58289;
+}
+
+.studio-hero p {
+    font-size: 14px;
+    line-height: 1.9;
+    color: #91757b;
+    max-width: 440px;
+}
+
+.studio-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 26px;
+}
+
+.studio-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: #b58289;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 14px 22px;
+    font-size: 12px;
+    font-weight: 500;
+    transition: .25s ease;
+}
+
+.studio-button:hover {
+    background: #a37179;
+    transform: translateY(-2px);
+}
+
+.studio-button-light {
+    background: #fff9f6;
+    color: #a77b81;
+}
+
+.studio-button-light:hover {
+    background: white;
+}
+
+.studio-art {
+    position: relative;
+    width: 280px;
+    height: 230px;
+    flex-shrink: 0;
+}
+
+.studio-art-paper {
+    position: absolute;
+    width: 170px;
+    height: 200px;
+    top: 12px;
+    left: 50px;
+    background: #fffaf3;
+    border-radius: 90px 90px 12px 12px;
+    transform: rotate(9deg);
+    box-shadow: 0 15px 35px rgba(120, 80, 80, .08);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.studio-art-paper span {
+    color: #c69aa2;
+    font-size: 65px;
+    line-height: 1;
+}
+
+.studio-art-paper p {
+    font-family: 'Fraunces', serif;
+    font-size: 24px;
+    line-height: 1.1;
+    color: #a77b81;
+    text-align: center;
+    margin-top: 15px;
+}
+
+.studio-art-flower {
+    position: absolute;
+    font-size: 100px;
+    color: #d8b6bb;
+    bottom: -20px;
+    left: 0;
+    transform: rotate(-15deg);
+}
+
+.studio-art-star {
+    position: absolute;
+    font-size: 45px;
+    color: #b58289;
+    right: 10px;
+    top: 5px;
+}
+
+/* SECCIONES */
+
+.studio-section {
+    margin-top: 38px;
+}
+
+.studio-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.studio-section-heading h2 {
+    font-size: 30px;
+    margin-top: 8px;
+}
+
+.studio-section-link {
+    font-size: 12px;
+    color: #ad7780;
+    white-space: nowrap;
+}
+
+/* INDICADORES */
+
+.studio-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.studio-stat {
+    padding: 24px;
+    border-radius: 22px;
+    background: #fffdfb;
+    box-shadow: 0 8px 30px rgba(105, 75, 75, .04);
+}
+
+.studio-stat:nth-child(2) {
+    background: #f7e9e8;
+}
+
+.studio-stat:nth-child(3) {
+    background: #eaf0e6;
+}
+
+.studio-stat:nth-child(4) {
+    background: #f5efdf;
+}
+
+.studio-stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.studio-stat-name {
+    color: #917b7e;
+    font-size: 12px;
+}
+
+.studio-stat-icon {
+    font-size: 23px;
+    color: #b58289;
+}
+
+.studio-stat-number {
+    display: block;
+    font-family: 'Fraunces', serif;
+    font-size: 43px;
+    color: #76545d;
+    margin: 15px 0 5px;
+}
+
+.studio-stat-caption {
+    font-size: 11px;
+    color: #9a8488;
+}
+
+/* TARJETAS DE GESTION */
+
+.studio-modules {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.studio-module {
+    display: flex;
+    flex-direction: column;
+    padding: 25px;
+    border-radius: 24px;
+    background: #fffdfb;
+    box-shadow: 0 8px 30px rgba(105, 75, 75, .05);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.studio-module:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(105, 75, 75, .10);
+}
+
+.studio-module-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.studio-module-number {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #a28c8e;
+}
+
+.studio-module-icon {
+    width: 65px;
+    height: 65px;
+    border-radius: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    color: #b58289;
+}
+
+.module-pink .studio-module-icon {
+    background: #f3e2e1;
+}
+
+.module-cream .studio-module-icon {
+    background: #f5efdf;
+    color: #b49b78;
+}
+
+.module-green .studio-module-icon {
+    background: #e7eee3;
+    color: #8d9e83;
+}
+
+.module-purple .studio-module-icon {
+    background: #eee5f0;
+    color: #aa92b3;
+}
+
+.studio-module h3 {
+    font-size: 27px;
+    margin: 24px 0 12px;
+}
+
+.studio-module p {
+    font-size: 12px;
+    line-height: 1.8;
+    color: #927d81;
+    margin-bottom: 24px;
+    flex-grow: 1;
+}
+
+.studio-module-link {
+    color: #ad7780;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* PEDIDOS RECIENTES */
+
+.studio-recent {
+    background: #fffdfb;
+    border-radius: 24px;
+    padding: 12px 25px;
+    box-shadow: 0 8px 30px rgba(105, 75, 75, .04);
+}
+
+.studio-order {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr auto;
+    align-items: center;
+    gap: 20px;
+    padding: 22px 0;
+    border-bottom: 1px solid #f1e8e5;
+}
+
+.studio-order:last-child {
+    border-bottom: none;
+}
+
+.studio-order-name {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.studio-order-symbol {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background: #f5e8e6;
+    color: #b58289;
+    font-size: 22px;
+}
+
+.studio-order-name strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #76545d;
+    margin-bottom: 5px;
+}
+
+.studio-order-name small {
+    font-size: 11px;
+    color: #a28c8e;
+}
+
+.studio-order-date {
+    font-size: 12px;
+    color: #927d81;
+}
+
+.studio-status {
+    display: inline-block;
+    width: fit-content;
+    background: #f3e2e1;
+    color: #a77b81;
+    border-radius: 20px;
+    padding: 8px 14px;
+    font-size: 11px;
+}
+
+.studio-status-delivered {
+    background: #e7eee3;
+    color: #778d70;
+}
+
+.studio-order-arrow {
+    color: #b58289;
+    font-size: 20px;
+}
+
+.studio-empty {
+    text-align: center;
+    padding: 40px 20px;
+    color: #a28c8e;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.studio-empty span {
+    display: block;
+    font-size: 35px;
+    color: #c69aa2;
+    margin-bottom: 15px;
+}
+
+/* CIERRE */
+
+.studio-ending {
+    padding: 45px 20px 15px;
+    text-align: center;
+    color: #b58289;
+}
+
+.studio-ending span {
+    font-size: 28px;
+}
+
+.studio-ending p {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 19px;
+    margin-top: 12px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 950px) {
+    .studio-stats,
+    .studio-modules {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .studio-art {
+        width: 230px;
+    }
+}
+
+@media (max-width: 650px) {
+    .studio-hero {
+        padding: 30px;
+    }
+
+    .studio-art {
+        display: none;
+    }
+
+    .studio-stat {
+        padding: 18px;
+    }
+
+    .studio-module {
+        padding: 20px;
+    }
+
+    .studio-module h3 {
+        font-size: 23px;
+    }
+
+    .studio-order {
+        grid-template-columns: 1fr auto;
+        gap: 12px;
+    }
+
+    .studio-order-date {
+        display: none;
+    }
+
+    .studio-order-arrow {
+        display: none;
+    }
+
+    .studio-section-heading h2 {
+        font-size: 25px;
+    }
+}
+
+@media (max-width: 380px) {
+    .studio-modules {
+        grid-template-columns: 1fr;
+    }
+}
+
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="studio-dashboard">
+
+    <!-- BIENVENIDA -->
+
+    <section class="studio-hero">
+
+        <div class="studio-hero-content">
+
+            <span class="studio-label">
+                TU PEQUEÑO UNIVERSO CREATIVO
+            </span>
+
+            <h1>
+                Hola, <em>{{ user.first_name|default:user.username }}.</em>
+            </h1>
+
+            <p>
+                Un nuevo día para crear cosas bonitas.
+                Organizá tus proyectos, acompañá cada detalle
+                y dale vida a todas esas pequeñas grandes ideas.
+            </p>
+
+            <div class="studio-hero-actions">
+
+                <a href="{% url 'pedido_crear' %}"
+                   class="studio-button">
+                    + Nuevo pedido
+                </a>
+
+                <a href="{% url 'cliente_crear' %}"
+                   class="studio-button studio-button-light">
+                    + Nuevo cliente
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="studio-art">
+
+            <div class="studio-art-paper">
+                <span>✿</span>
+                <p>create<br>with love.</p>
+            </div>
+
+            <span class="studio-art-flower">✿</span>
+            <span class="studio-art-star">✧</span>
+
+        </div>
+
+    </section>
+
+    <!-- INDICADORES -->
+
+    <section class="studio-section">
+
+        <div class="studio-section-heading">
+            <div>
+                <span class="studio-label">
+                    01 / UNA MIRADA GENERAL
+                </span>
+                <h2>Tu taller en números.</h2>
+            </div>
+        </div>
+
+        <div class="studio-stats">
+
+            <div class="studio-stat">
+                <div class="studio-stat-top">
+                    <span class="studio-stat-name">Total de pedidos</span>
+                    <span class="studio-stat-icon">✧</span>
+                </div>
+
+                <strong class="studio-stat-number">
+                    {{ total_pedidos }}
+                </strong>
+
+                <span class="studio-stat-caption">
+                    Todas tus creaciones
+                </span>
+            </div>
+
+            <div class="studio-stat">
+                <div class="studio-stat-top">
+                    <span class="studio-stat-name">Por entregar</span>
+                    <span class="studio-stat-icon">✿</span>
+                </div>
+
+                <strong class="studio-stat-number">
+                    {{ pedidos_pendientes }}
+                </strong>
+
+                <span class="studio-stat-caption">
+                    Creaciones pendientes de entrega
+                </span>
+            </div>
+
+            <div class="studio-stat">
+                <div class="studio-stat-top">
+                    <span class="studio-stat-name">Entregados</span>
+                    <span class="studio-stat-icon">✓</span>
+                </div>
+
+                <strong class="studio-stat-number">
+                    {{ pedidos_entregados }}
+                </strong>
+
+                <span class="studio-stat-caption">
+                    Historias completadas
+                </span>
+            </div>
+
+            <div class="studio-stat">
+                <div class="studio-stat-top">
+                    <span class="studio-stat-name">Clientes</span>
+                    <span class="studio-stat-icon">♡</span>
+                </div>
+
+                <strong class="studio-stat-number">
+                    {{ total_clientes }}
+                </strong>
+
+                <span class="studio-stat-caption">
+                    Personas que confían en vos
+                </span>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- MODULOS -->
+
+    <section class="studio-section">
+
+        <div class="studio-section-heading">
+            <div>
+                <span class="studio-label">
+                    02 / TU ESPACIO DE TRABAJO
+                </span>
+                <h2>Todo en su lugar.</h2>
+            </div>
+        </div>
+
+        <div class="studio-modules">
+
+            <a href="{% url 'pedidos' %}"
+               class="studio-module module-pink">
+
+                <div class="studio-module-top">
+                    <span class="studio-module-icon">✎</span>
+                    <span class="studio-module-number">01</span>
+                </div>
+
+                <h3>Pedidos</h3>
+
+                <p>
+                    Organizá tus encargos, sus fechas de entrega
+                    y cada detalle del proceso.
+                </p>
+
+                <span class="studio-module-link">
+                    Gestionar pedidos →
+                </span>
+
+            </a>
+
+            <a href="{% url 'clientes' %}"
+               class="studio-module module-cream">
+
+                <div class="studio-module-top">
+                    <span class="studio-module-icon">♡</span>
+                    <span class="studio-module-number">02</span>
+                </div>
+
+                <h3>Clientes</h3>
+
+                <p>
+                    Guardá los datos de tus clientes y conocé
+                    un poquito más sobre cada uno.
+                </p>
+
+                <span class="studio-module-link">
+                    Ver clientes →
+                </span>
+
+            </a>
+
+            <a href="{% url 'catalogos:inicio' %}"
+               class="studio-module module-green">
+
+                <div class="studio-module-top">
+                    <span class="studio-module-icon">✿</span>
+                    <span class="studio-module-number">03</span>
+                </div>
+
+                <h3>Catálogos</h3>
+
+                <p>
+                    Personalizá los estados y etiquetas
+                    que organizan tus creaciones.
+                </p>
+
+                <span class="studio-module-link">
+                    Explorar catálogos →
+                </span>
+
+            </a>
+
+            <a href="{% url 'progresos' %}"
+               class="studio-module module-purple">
+
+                <div class="studio-module-top">
+                    <span class="studio-module-icon">✧</span>
+                    <span class="studio-module-number">04</span>
+                </div>
+
+                <h3>Seguimiento</h3>
+
+                <p>
+                    Compartí fotografías y pequeños avances
+                    de cada proyecto con tus clientes.
+                </p>
+
+                <span class="studio-module-link">
+                    Ver avances →
+                </span>
+
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- PEDIDOS RECIENTES -->
+
+    <section class="studio-section">
+
+        <div class="studio-section-heading">
+
+            <div>
+                <span class="studio-label">
+                    03 / ENTRE MANOS
+                </span>
+                <h2>Últimas creaciones.</h2>
+            </div>
+
+            <a href="{% url 'pedidos' %}"
+               class="studio-section-link">
+                Ver todos →
+            </a>
+
+        </div>
+
+        <div class="studio-recent">
+
+            {% for pedido in pedidos_recientes %}
+
+                <div class="studio-order">
+
+                    <div class="studio-order-name">
+
+                        <span class="studio-order-symbol">✿</span>
+
+                        <div>
+                            <strong>{{ pedido.titulo }}</strong>
+
+                            <small>
+                                {{ pedido.id_cliente_manual.nombre_cliente|default:"Sin cliente asignado" }}
+                            </small>
+                        </div>
+
+                    </div>
+
+                    <span class="studio-order-date">
+                        {{ pedido.fecha_inicio|date:"d/m/Y" }}
+                    </span>
+
+                    <span class="studio-status {% if pedido.entregado %}studio-status-delivered{% endif %}">
+                        {{ pedido.id_estado.nombre_estado }}
+                    </span>
+
+                    <a href="{% url 'pedidos' %}"
+                       class="studio-order-arrow"
+                       aria-label="Ir a pedidos">
+                        ↗
+                    </a>
+
+                </div>
+
+            {% empty %}
+
+                <div class="studio-empty">
+                    <span>✿</span>
+
+                    Todavía no hay creaciones registradas.<br>
+                    Las grandes historias empiezan con pequeños pasos.
+
+                    <br><br>
+
+                    <a href="{% url 'pedido_crear' %}"
+                       class="studio-button">
+                        Crear mi primer pedido
+                    </a>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    <!-- CIERRE -->
+
+    <div class="studio-ending">
+        <span>✿</span>
+        <p>Las cosas hechas con amor tienen algo especial.</p>
+    </div>
+
+</div>
+
+{% endblock %}
